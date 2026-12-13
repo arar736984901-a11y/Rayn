@@ -6,7 +6,7 @@
 
 /* ================= IndexedDB Layer ================= */
 const DB_NAME = 'erp_accounting_db';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 let _db = null;
 
 function openDB() {
@@ -15,7 +15,9 @@ function openDB() {
     const rq = indexedDB.open(DB_NAME, DB_VERSION);
     rq.onupgradeneeded = e => {
       const d = e.target.result;
+      // إنشاء كل المخازن المفقودة فقط (آمن للترقية من إصدارات سابقة)
       const mk = (name, idx) => {
+        if (d.objectStoreNames.contains(name)) return;
         const s = d.createObjectStore(name, { keyPath: 'id', autoIncrement: true });
         (idx || []).forEach(([n, k]) => s.createIndex(n, k, { unique: false }));
       };
@@ -38,11 +40,12 @@ function openDB() {
     rq.onerror = () => rej(rq.error);
   });
 }
-function tx(store, mode) { return _db.transaction(store, mode).objectStore(store); }
+// الوضع الافتراضي: قراءة وكتابة — هذا كان سبب خطأ (transaction is read-only)
+function tx(store, mode = 'readwrite') { return _db.transaction(store, mode).objectStore(store); }
 function req(r) { return new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
 
 async function kvGet(key) {
-  const store = tx('kv');
+  const store = tx('kv', 'readonly');
   return req(store.get(key)).then(r => r ? r.value : null);
 }
 async function kvSet(key, value) {
