@@ -1,0 +1,75 @@
+:root{
+  --green:#0B5D3B; --green-d:#08452c; --bg:#f2f5f3; --card:#ffffff;
+  --danger:#b3261e; --muted:#6b7770; --border:#d7ded9;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;background:var(--bg);color:#1c211e}
+.hidden{display:none !important}
+.screen{min-height:100vh}
+.muted{color:var(--muted);font-size:.85rem}
+.error{color:var(--danger);font-size:.85rem;min-height:1.2em}
+.badge{background:#fde68a;color:#7a5b00;border-radius:6px;padding:2px 8px;font-size:.75rem;margin-inline-start:8px}
+.alert{background:#fdecea;color:var(--danger);padding:10px;border-radius:8px;margin-bottom:10px;font-size:.9rem}
+
+/* ===== شاشة الدخول/التفعيل ===== */
+.center-card{max-width:420px;margin:8vh auto;padding:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px}
+.logo{font-size:3rem;text-align:center}
+h1{font-size:1.25rem;text-align:center;margin:8px 0 4px}
+label{display:block;font-size:.85rem;color:#3c453f;margin:10px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;font-size:1rem;background:#fbfdfc}
+input:focus,select:focus{outline:2px solid var(--green);border-color:var(--green)}
+.chk{display:flex;align-items:center;gap:8px}
+.chk input{width:auto}
+.btn{width:100%;padding:12px;margin-top:12px;border:none;border-radius:10px;font-size:1rem;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--green);color:#fff}
+.btn.ghost{background:#eef3f0;color:var(--green)}
+.btn.danger{background:var(--danger);color:#fff}
+.info-box{background:#eef3f0;border-radius:10px;padding:12px;margin:10px 0}
+.device-code{font-size:1.4rem;letter-spacing:2px;font-weight:bold;color:var(--green);text-align:center;margin-top:6px}
+
+/* ===== الرئيسية ===== */
+.topbar{position:sticky;top:0;background:var(--green);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:8px;font-weight:bold;z-index:5}
+.back{background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;padding:0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
+.tile{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 6px;font-size:1.6rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:inherit}
+.tile span{font-size:.85rem;color:#2c352f}
+.tile:active{background:#e6efe9}
+
+/* ===== المستندات ===== */
+.body{padding:12px 0 90px}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
+.total-row{font-size:1.15rem;text-align:left}
+.toolbar{display:flex;gap:6px;padding:10px 12px;flex-wrap:wrap}
+.toolbar button{flex:1;min-width:64px;padding:10px 4px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-family:inherit;cursor:pointer;font-size:.85rem}
+.line-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 12px}
+.line-card .row{margin-bottom:6px}
+.line-head{display:flex;justify-content:space-between;align-items:center;font-weight:bold;margin-bottom:4px}
+.del{background:none;border:none;color:var(--danger);font-size:1.2rem;cursor:pointer}
+
+/* ===== قوائم وتقارير ===== */
+.list-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+table{width:calc(100% - 24px);margin:8px 12px;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{border:1px solid var(--border);padding:7px 8px;font-size:.85rem;text-align:right}
+th{background:#e8f0eb}
+.tree-node{margin:4px 12px}
+.tree-label{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:4px 0;cursor:pointer;display:flex;justify-content:space-between}
+.tree-children{margin-inline-start:22px}
+.tot-ok{background:#e7f5ec;color:var(--green)}
+.tot-bad{background:#fdecea;color:var(--danger)}
+
+/* ===== الطباعة ===== */
+#print-area{display:none}
+@media print{
+  body *{visibility:hidden}
+  #print-area,#print-area *{visibility:visible}
+  #print-area{display:block !important;position:absolute;inset:0;padding:16px}
+  .print-doc{font-family:"Segoe UI",Tahoma;direction:rtl}
+  .print-head{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:6px}
+  .print-stamp{border:2px solid #000;padding:4px 10px;font-weight:bold}
+  .print-title{text-align:center;font-size:1.2rem;font-weight:bold;margin:10px 0}
+  .print-sign{display:flex;justify-content:space-around;margin-top:60px;text-align:center}
+  .print-sign div{width:140px;border-top:1px solid #000;padding-top:4px}
+  .print-meta{font-size:.8rem;color:#333}
+}
